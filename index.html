@@ -162,6 +162,30 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 4
 .ph .en{font-size:.84rem;color:var(--muted)}
 .ph .vi{font-weight:600;font-size:1.02rem}
 .ph .sp{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:1.1rem;cursor:pointer}
+
+.moneybtn{width:100%;margin-top:12px;font:600 .98rem var(--body);padding:12px;border-radius:12px;border:0;background:var(--sign);color:#14262B;cursor:pointer}
+dialog#md{border:0;padding:0;border-radius:18px;width:min(96vw,560px);max-height:92vh;background:var(--card);color:var(--ink);overflow:auto}
+dialog#md::backdrop{background:rgba(8,16,18,.65)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:2}
+.mh b{font:800 1.15rem var(--head)}
+.mh button{font-size:1.1rem;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mb{padding:14px 16px 20px}
+.ths{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;align-items:flex-end}
+.th{flex:none;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px 6px 4px;cursor:pointer;color:var(--ink);font:600 .75rem var(--body);text-align:center}
+.th[aria-pressed=true]{border-color:var(--brand)}
+.th svg{display:block;width:calc(var(--k)*92px);height:auto;margin-bottom:3px}
+.big{margin:14px auto 8px;width:calc(var(--k)*100%)}
+.big svg{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sides{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.sides button{font:600 .88rem var(--body);padding:7px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sides button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.mi{border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin-top:6px}
+.mi .row{font-size:.9rem}
+.mt{margin:14px 0 0;padding-left:18px;font-size:.9rem}
+.mt li{margin-bottom:4px}
+.mlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mlinks a{font-size:.88rem;font-weight:600;color:#fff;background:var(--brand);padding:9px 14px;border-radius:12px;text-decoration:none}
+.mlinks a.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
 </style>
 </head>
 <body>
@@ -200,6 +224,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 4
     </div>
     <div class="rate"><span>Rate: 1 ₫ =</span><input id="rate" inputmode="decimal" value="0.0025" aria-label="Pesos per dong"><span>₱ (edit if the rate changes)</span></div>
     <div class="qk" id="qk"></div>
+    <button class="moneybtn" id="moneyBtn" type="button">💵 See what real Dong notes look like</button>
   </section>
 </div>
 
@@ -257,6 +282,28 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 4
     </ul></div>
   </section>
 </div>
+
+
+<dialog id="md" aria-labelledby="mdt">
+  <div class="mh"><b id="mdt">Vietnamese Dong notes</b><button id="mx" type="button" aria-label="Close">✕</button></div>
+  <div class="mb">
+    <div class="ths" id="ths"></div>
+    <div class="big" id="big"></div>
+    <div class="sides"><button type="button" id="sf" aria-pressed="true">Front</button><button type="button" id="sb" aria-pressed="false">Back</button></div>
+    <div class="mi" id="mi"></div>
+    <p class="note" style="margin-top:10px">These are drawings to help you recognise each note's colour, size and design. For real photos to compare against, tap “See real photos” below.</p>
+    <ul class="mt">
+      <li><b>Count the zeros.</b> ₫20,000 (blue) and ₫500,000 (cyan) are easy to mix up at a glance.</li>
+      <li>Polymer notes feel smooth like plastic, not like paper.</li>
+      <li>Look for the clear window with the portrait or number inside it.</li>
+      <li>Rub your thumb over the portrait and big numbers. The ink should feel slightly raised.</li>
+      <li>Hold it to the light. Printing on both sides should line up.</li>
+      <li>Tilt higher-value notes. Some numbers shift color.</li>
+      <li>Check change at the shop counter, especially at night or in taxis.</li>
+    </ul>
+    <div class="mlinks"><a id="mreal" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=vietnam+dong+banknotes">See real photos</a><a class="alt" target="_blank" rel="noopener" href="https://sbv.gov.vn/en/money-issuance">Official State Bank page</a></div>
+  </div>
+</dialog>
 
 <footer>Have a wonderful trip! 🇻🇳 Stored ticks stay on this device only.</footer>
 
@@ -533,6 +580,63 @@ $("#fam").innerHTML=FAM.map((p,i)=>`<div class="pc" style="--d:${(i*.25).toFixed
   cats.onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawPB()}};
   pb.onclick=e=>{const b=e.target.closest(".sp");if(b)say(PB[cat][b.dataset.i][1],"vi")};
   drawPB();
+})();
+
+(function(){
+  const N=[
+   {v:"10000",lab:"10,000",w:132,h:60,c:["#e8d77f","#b89a2c"],col:"Yellow",back:"Bạch Hổ oil field",words:"MƯỜI NGHÌN ĐỒNG",sc:"rig"},
+   {v:"20000",lab:"20,000",w:136,h:65,c:["#92bdea","#3f72b8"],col:"Blue",back:"Japanese Covered Bridge, Hội An",words:"HAI MƯƠI NGHÌN ĐỒNG",sc:"bridge"},
+   {v:"50000",lab:"50,000",w:140,h:65,c:["#efa8c6","#c45a8a"],col:"Pink",back:"Huế (Phu Văn Lâu pavilion)",words:"NĂM MƯƠI NGHÌN ĐỒNG",sc:"hue"},
+   {v:"100000",lab:"100,000",w:144,h:65,c:["#a3d49d","#4f9a56"],col:"Green",back:"Temple of Literature, Hanoi",words:"MỘT TRĂM NGHÌN ĐỒNG",sc:"temple"},
+   {v:"200000",lab:"200,000",w:148,h:65,c:["#e68f77","#a8402f"],col:"Red / brownish red",back:"Hạ Long Bay",words:"HAI TRĂM NGHÌN ĐỒNG",sc:"bay"},
+   {v:"500000",lab:"500,000",w:152,h:65,c:["#62c7d8","#1d7a9c"],col:"Cyan / blue-green",back:"Ho Chi Minh's birthplace, Kim Liên",words:"NĂM TRĂM NGHÌN ĐỒNG",sc:"house"}
+  ];
+  const SC={
+   rig:'<path d="M20 38L28 10L36 38Z M28 10V2 M22 26h12" stroke-width="1.5"/><rect x="55" y="30" width="30" height="4"/><path d="M60 34v6M80 34v6" stroke-width="1.5"/>',
+   bridge:'<path d="M5 24Q50 2 95 24Z"/><rect x="10" y="24" width="80" height="6"/><path d="M20 30v9M40 30v9M60 30v9M80 30v9" stroke-width="2"/>',
+   hue:'<path d="M20 20L50 6L80 20Z"/><path d="M26 30L50 18L74 30Z"/><rect x="30" y="30" width="40" height="9"/>',
+   temple:'<path d="M5 26L20 12L35 26Z M35 26L50 8L65 26Z M65 26L80 12L95 26Z"/><rect x="8" y="26" width="84" height="12"/>',
+   bay:'<path d="M5 38Q15 8 28 38Z M30 38Q45 0 62 38Z M62 38Q75 14 92 38Z"/><path d="M40 41h18l-3 4h-12z"/>',
+   house:'<path d="M18 30L50 10L82 30Z"/><rect x="27" y="30" width="46" height="9"/><path d="M90 40V16M90 16q-9-5-13 2M90 16q9-5 13 2" fill="none" stroke-width="2"/>'
+  };
+  function svg(n,side){
+    const W=n.w*2,H=n.h*2,id="g"+n.v+side,a=side==="front"?n.c[0]:n.c[1],b=side==="front"?n.c[1]:n.c[0];
+    let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n.lab} dong ${side} illustration"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><pattern id="${id}k" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff" fill-opacity=".55"/><rect x="3" y="3" width="3" height="3" fill="#fff" fill-opacity=".55"/></pattern></defs>`;
+    s+=`<rect width="${W}" height="${H}" rx="8" fill="url(#${id})"/>`;
+    s+=`<g fill="none" stroke="#fff" stroke-opacity=".5"><rect x="6" y="6" width="${W-12}" height="${H-12}" rx="5" stroke-width="1.5"/><rect x="11" y="11" width="${W-22}" height="${H-22}" rx="3" stroke-dasharray="2 3"/><circle cx="${W*.18}" cy="${H*.5}" r="${H*.42}" stroke-opacity=".25"/><circle cx="${W*.18}" cy="${H*.5}" r="${H*.3}" stroke-opacity=".25"/><circle cx="${W*.82}" cy="${H*.5}" r="${H*.46}" stroke-opacity=".2"/></g>`;
+    if(side==="front"){
+      const px=W*.64,py=H*.52;
+      s+=`<ellipse cx="${px}" cy="${py}" rx="${H*.26}" ry="${H*.36}" fill="#fff" fill-opacity=".22"/><circle cx="${px}" cy="${py-H*.1}" r="${H*.12}" fill="#000" fill-opacity=".38"/><path d="M${px-H*.22} ${py+H*.3}Q${px} ${py-H*.02} ${px+H*.22} ${py+H*.3}Z" fill="#000" fill-opacity=".38"/>`;
+      s+=`<rect x="${W*.07}" y="${H*.27}" width="${W*.17}" height="${H*.46}" rx="6" fill="url(#${id}k)" stroke="#fff" stroke-opacity=".8"/><ellipse cx="${W*.155}" cy="${H*.5}" rx="${W*.05}" ry="${H*.14}" fill="#fff" fill-opacity=".6"/>`;
+      s+=`<text x="${W*.5}" y="${H*.2}" text-anchor="middle" font-size="${H*.085}" font-weight="700" fill="#fff">NGÂN HÀNG NHÀ NƯỚC VIỆT NAM</text>`;
+      s+=`<text x="${W*.93}" y="${H*.87}" text-anchor="end" font-size="${H*.26}" font-weight="800" fill="#fff" stroke="#000" stroke-opacity=".25" stroke-width="1.2">${n.v}</text>`;
+      s+=`<text x="${W*.07}" y="${H*.9}" font-size="${H*.06}" font-weight="600" fill="#fff">${n.words}</text>`;
+    }else{
+      s+=`<text x="${W*.07}" y="${H*.36}" font-size="${H*.26}" font-weight="800" fill="#fff" stroke="#000" stroke-opacity=".25" stroke-width="1.2">${n.v}</text>`;
+      s+=`<g transform="translate(${W*.45} ${H*.4}) scale(${H*.0105})" fill="#fff" fill-opacity=".62" stroke="#000" stroke-opacity=".3"><rect x="0" y="38" width="100" height="12" fill="#000" fill-opacity=".15" stroke="none"/>${SC[n.sc]}</g>`;
+      s+=`<text x="${W*.5}" y="${H*.92}" text-anchor="middle" font-size="${H*.07}" font-weight="600" fill="#fff">${n.back}</text>`;
+    }
+    return s+"</svg>";
+  }
+  const dlg=$("#md"),ths=$("#ths"),big=$("#big"),mi=$("#mi");
+  let cur=5,side="front";
+  const num=v=>parseFloat(String(v).replace(/,/g,""))||0;
+  function draw(){
+    const n=N[cur],r=num($("#rate").value)||0.0025;
+    ths.innerHTML=N.map((m,i)=>`<button class="th" type="button" style="--k:${m.w/152}" aria-pressed="${i===cur}" data-i="${i}">${svg(m,"front")}₫${m.lab}</button>`).join("");
+    big.style.setProperty("--k",n.w/152);
+    big.innerHTML=svg(n,side);
+    $("#sf").setAttribute("aria-pressed",side==="front");$("#sb").setAttribute("aria-pressed",side==="back");
+    const peso=(num(n.v)*r).toLocaleString("en-US",{maximumFractionDigits:2});
+    mi.innerHTML=`<div class="row"><b>Value</b><span>₫${n.lab} ≈ ₱${peso}</span></div><div class="row"><b>Main color</b><span>${n.col}</span></div><div class="row"><b>Size</b><span>${n.w} × ${n.h} mm</span></div><div class="row"><b>Front</b><span>Ho Chi Minh portrait</span></div><div class="row"><b>Back</b><span>${n.back}</span></div>`;
+    $("#mreal").href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(n.lab+" dong banknote Vietnam polymer");
+  }
+  ths.onclick=e=>{const b=e.target.closest(".th");if(b){cur=+b.dataset.i;draw()}};
+  $("#sf").onclick=()=>{side="front";draw()};
+  $("#sb").onclick=()=>{side="back";draw()};
+  $("#moneyBtn").onclick=()=>{draw();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+  $("#mx").onclick=()=>dlg.close?dlg.close():dlg.removeAttribute("open");
+  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 })();
 </script>
 </body>
