@@ -119,6 +119,20 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 4
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes pop{0%{transform:translateX(-50%) scale(0)}8%,45%{transform:translateX(-50%) scale(1)}55%,100%{transform:translateX(-50%) scale(0)}}
 @media(prefers-reduced-motion:reduce){.wave,.stage svg{animation:none!important}.bub{animation:none!important;transform:translateX(-50%) scale(1)}}
+
+.fx{margin:6px 0 0}
+.fx h2{margin:0 0 10px}
+.fxrow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.fxrow label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.fxrow input,.rate input{width:100%;font:600 1.15rem var(--body);padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-width:0}
+.fxrow input:focus,.rate input:focus{border-color:var(--brand);outline:none}
+.fxrow .eq{font:800 1.4rem var(--head);color:var(--brand);padding-bottom:8px}
+.rate{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
+.rate input{width:110px;font-size:.95rem;padding:6px 10px}
+.qk{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}
+@media(min-width:520px){.qk{grid-template-columns:repeat(3,1fr)}}
+.qk div{font-size:.84rem;border:1px dashed var(--line);border-radius:10px;padding:6px 8px;text-align:center}
+.qk b{color:var(--brand)}
 </style>
 </head>
 <body>
@@ -146,6 +160,19 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 4
     </div>
   </div>
 </main>
+
+<div class="wrap">
+  <section class="box fx" aria-labelledby="fxh">
+    <h2 id="fxh">💱 Dong ⇄ Peso converter</h2>
+    <div class="fxrow">
+      <div><label for="vnd">Vietnamese Dong (₫)</label><input id="vnd" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div class="eq" aria-hidden="true">⇄</div>
+      <div><label for="php">Philippine Peso (₱)</label><input id="php" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <div class="rate"><span>Rate: 1 ₫ =</span><input id="rate" inputmode="decimal" value="0.0025" aria-label="Pesos per dong"><span>₱ (edit if the rate changes)</span></div>
+    <div class="qk" id="qk"></div>
+  </section>
+</div>
 
 <div class="wrap">
   <section class="crew" aria-labelledby="crewh">
@@ -371,6 +398,21 @@ function fig(p,k){
 $("#fam").innerHTML=FAM.map((p,i)=>`<div class="pc" style="--d:${(i*.25).toFixed(2)}s">
   <span class="bub">${p.say}</span><div class="stage">${fig(p,i)}</div>
   <div class="pn">${p.n}</div></div>`).join("");
+
+(function(){
+  const vnd=$("#vnd"),php=$("#php"),rate=$("#rate"),qk=$("#qk");
+  const num=v=>parseFloat(String(v).replace(/,/g,""))||0;
+  const nf=(n,d)=>n.toLocaleString("en-US",{maximumFractionDigits:d});
+  try{const r=localStorage.getItem("hcm-rate");if(r&&num(r)>0)rate.value=r}catch(e){}
+  const R=()=>{const r=num(rate.value);return r>0?r:0.0025};
+  function quick(){qk.innerHTML=[10000,20000,50000,100000,200000,500000].map(v=>`<div>₫${nf(v,0)} ≈ <b>₱${nf(v*R(),2)}</b></div>`).join("")}
+  function fromV(){const v=num(vnd.value);php.value=vnd.value.trim()===""?"":nf(v*R(),2)}
+  function fromP(){const p=num(php.value);vnd.value=php.value.trim()===""?"":nf(p/R(),0)}
+  vnd.addEventListener("input",fromV);
+  php.addEventListener("input",fromP);
+  rate.addEventListener("input",()=>{try{localStorage.setItem("hcm-rate",rate.value)}catch(e){}quick();fromV()});
+  quick();
+})();
 </script>
 </body>
 </html>
