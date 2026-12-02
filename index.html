@@ -133,6 +133,35 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 4
 @media(min-width:520px){.qk{grid-template-columns:repeat(3,1fr)}}
 .qk div{font-size:.84rem;border:1px dashed var(--line);border-radius:10px;padding:6px 8px;text-align:center}
 .qk b{color:var(--brand)}
+
+.tr{margin-top:12px;padding:0}
+.tr>summary{cursor:pointer;font:600 1rem var(--head);color:var(--brand);padding:14px 16px;list-style:none}
+.tr>summary::-webkit-details-marker{display:none}
+.tr>summary::after{content:"▾";float:right}
+.tr[open]>summary::after{content:"▴"}
+.tr .in2{padding:0 16px 16px}
+.trbar{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;margin-bottom:10px}
+.trbar button{font:700 1.1rem var(--body);width:44px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--brand);cursor:pointer}
+.trin{position:relative}
+.trin textarea{width:100%;font:500 1.05rem/1.4 var(--body);padding:10px 48px 10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.trin textarea:focus{border-color:var(--brand);outline:none}
+#mic{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:1.1rem}
+#mic.on{background:var(--lotus);animation:bob .8s infinite}
+.tract{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tract button{font:600 .92rem var(--body);padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tract .pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.tract label{font-size:.85rem;color:var(--muted)}
+.trout{margin-top:12px;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:12px 14px;background:var(--bg)}
+#outt{font:600 1.2rem/1.35 var(--head)}
+.tr h3{font:600 1rem var(--head);margin:18px 0 8px}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.cats button{font:600 .82rem var(--body);padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.gtl{font-size:.88rem;font-weight:600;color:#fff;background:var(--brand);padding:9px 14px;border-radius:12px;text-decoration:none}
+.ph .en{font-size:.84rem;color:var(--muted)}
+.ph .vi{font-weight:600;font-size:1.02rem}
+.ph .sp{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:1.1rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -172,6 +201,25 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 4
     <div class="rate"><span>Rate: 1 ₫ =</span><input id="rate" inputmode="decimal" value="0.0025" aria-label="Pesos per dong"><span>₱ (edit if the rate changes)</span></div>
     <div class="qk" id="qk"></div>
   </section>
+</div>
+
+<div class="wrap">
+  <details class="box tr">
+    <summary>🗣️ English ⇄ Vietnamese translator</summary>
+    <div class="in2">
+      <div class="trbar"><span id="fromL">English</span><button id="swap" type="button" aria-label="Swap languages">⇄</button><span id="toL">Vietnamese</span></div>
+      <div class="trin"><textarea id="src" rows="3" maxlength="1000" placeholder="Type or tap the mic…"></textarea><button id="mic" type="button" aria-label="Speak your phrase">🎤</button></div>
+      <div class="tract"><button id="go" class="pri" type="button">Translate</button><label><input type="checkbox" id="slow"> Slow voice</label></div>
+      <div class="trout" id="out" hidden>
+        <div id="outt"></div>
+        <div class="tract"><button id="play" type="button">🔊 Play</button><button id="copy" type="button">Copy</button><a id="gt" class="gtl" target="_blank" rel="noopener" href="https://translate.google.com/">Open in Google Translate</a></div>
+      </div>
+      <h3>Phrasebook (works offline)</h3>
+      <div class="cats" id="cats"></div>
+      <div id="pb"></div>
+      <p class="note" style="margin-top:12px">Voice uses your phone's built-in speech. If you hear nothing, raise the volume and check that a Vietnamese voice is installed in Settings → Text-to-speech. Translating your own sentences needs internet.</p>
+    </div>
+  </details>
 </div>
 
 <div class="wrap">
@@ -412,6 +460,79 @@ $("#fam").innerHTML=FAM.map((p,i)=>`<div class="pc" style="--d:${(i*.25).toFixed
   php.addEventListener("input",fromP);
   rate.addEventListener("input",()=>{try{localStorage.setItem("hcm-rate",rate.value)}catch(e){}quick();fromV()});
   quick();
+})();
+
+(function(){
+  const PB={
+   "Basics":[["Hello","Xin chào"],["Thank you","Cảm ơn"],["Yes","Vâng"],["No","Không"],["Please","Làm ơn"],["Sorry / Excuse me","Xin lỗi"],["I don't understand","Tôi không hiểu"],["Do you speak English?","Bạn có nói tiếng Anh không?"],["Goodbye","Tạm biệt"]],
+   "Food":[["I would like this, please","Cho tôi món này"],["Water, please","Cho tôi nước"],["Iced coffee with milk","Cà phê sữa đá"],["No spicy, please","Không cay, làm ơn"],["No ice","Không đá"],["I am vegetarian","Tôi ăn chay"],["Delicious!","Ngon quá!"],["The bill, please","Tính tiền giúp tôi"]],
+   "Getting around":[["Where is the toilet?","Nhà vệ sinh ở đâu?"],["Please take me to this address","Làm ơn đưa tôi đến địa chỉ này"],["Stop here, please","Dừng ở đây, làm ơn"],["Turn left","Rẽ trái"],["Turn right","Rẽ phải"],["Go straight","Đi thẳng"],["How far is it?","Bao xa?"],["Airport","Sân bay"]],
+   "Shopping":[["How much is it?","Cái này bao nhiêu tiền?"],["Too expensive","Đắt quá"],["Can you lower the price?","Bớt được không?"],["Can I try it?","Tôi thử được không?"],["Do you accept cards?","Bạn có nhận thẻ không?"],["I'll take it","Tôi lấy cái này"],["Just looking","Tôi chỉ xem thôi"]],
+   "Help":[["Help!","Giúp tôi với!"],["Call the police","Gọi cảnh sát"],["I need a doctor","Tôi cần bác sĩ"],["I'm lost","Tôi bị lạc"],["Hospital","Bệnh viện"]]
+  };
+  const ALL=Object.values(PB).flat(),LN={en:"English",vi:"Vietnamese"},LC={en:"en-US",vi:"vi-VN"};
+  const src=$("#src"),out=$("#out"),outt=$("#outt");
+  let dir="en",outLang="vi",voices=[];
+  const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+  loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
+  function say(text,lang){
+    if(!("speechSynthesis" in window)){alert("Sorry, this browser can't play voice.");return}
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang=LC[lang];
+    const v=voices.find(v=>v.lang.replace("_","-").toLowerCase().startsWith(lang));
+    if(v)u.voice=v;
+    u.rate=$("#slow").checked?.6:.9;
+    speechSynthesis.speak(u);
+  }
+  const norm=t=>t.trim().toLowerCase().replace(/[.!?]+$/,"");
+  function lookup(t){const k=norm(t);for(const [e,v] of ALL){if(dir==="en"&&norm(e)===k)return v;if(dir==="vi"&&norm(v)===k)return e}return null}
+  const dec=s=>{const a=document.createElement("textarea");a.innerHTML=s;return a.value};
+  function show(txt,lang){outt.textContent=txt;outLang=lang;out.hidden=false}
+  async function tf(url,ms){const c=new AbortController(),id=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(id)}}
+  async function online(t,from,to){
+    try{const j=await tf("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl="+from+"&tl="+to+"&q="+encodeURIComponent(t),8000);const s=j[0].map(x=>x[0]).join("");if(s)return s}catch(e){}
+    try{const j=await tf("https://api.mymemory.translated.net/get?q="+encodeURIComponent(t.slice(0,500))+"&langpair="+from+"|"+to,8000);
+      if(Number(j.responseStatus)===200){const s=dec(j.responseData.translatedText);if(s)return s}}catch(e){}
+    const j=await tf("https://lingva.ml/api/v1/"+from+"/"+to+"/"+encodeURIComponent(t),9000);
+    if(!j.translation)throw 0;return j.translation;
+  }
+  $("#go").onclick=async()=>{
+    const t=src.value.trim();if(!t)return;
+    const to=dir==="en"?"vi":"en";
+    $("#gt").href="https://translate.google.com/?sl="+dir+"&tl="+to+"&text="+encodeURIComponent(t)+"&op=translate";
+    let r=lookup(t);
+    if(!r){
+      show("Translating…",to);
+      try{r=await online(t,dir,to)}catch(e){show("Couldn't translate right now. Tap the green “Open in Google Translate” button below to translate it there.",to);return}
+    }
+    show(r,to);
+  };
+  $("#play").onclick=()=>{if(!/Translating…|Couldn't/.test(outt.textContent))say(outt.textContent,outLang)};
+  $("#copy").onclick=()=>{try{navigator.clipboard.writeText(outt.textContent);$("#copy").textContent="Copied ✓";setTimeout(()=>$("#copy").textContent="Copy",1200)}catch(e){}};
+  $("#swap").onclick=()=>{
+    dir=dir==="en"?"vi":"en";
+    $("#fromL").textContent=LN[dir];$("#toL").textContent=LN[dir==="en"?"vi":"en"];
+    if(!out.hidden&&!/…|Couldn't/.test(outt.textContent))src.value=outt.textContent;
+    out.hidden=true;
+  };
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#mic");
+  if(!SR)mic.hidden=true;
+  else mic.onclick=()=>{
+    try{
+      const rc=new SR();rc.lang=LC[dir];rc.interimResults=false;
+      rc.onresult=e=>{src.value=e.results[0][0].transcript;$("#go").click()};
+      rc.onend=()=>mic.classList.remove("on");rc.onerror=()=>mic.classList.remove("on");
+      mic.classList.add("on");rc.start();
+    }catch(e){mic.classList.remove("on")}
+  };
+  const cats=$("#cats"),pb=$("#pb");let cat="Basics";
+  function drawPB(){
+    cats.innerHTML=Object.keys(PB).map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+    pb.innerHTML=PB[cat].map((p,i)=>`<div class="ph"><div><div class="en">${p[0]}</div><div class="vi">${p[1]}</div></div><button class="sp" type="button" data-i="${i}" aria-label="Play ${p[0]} in Vietnamese">🔊</button></div>`).join("");
+  }
+  cats.onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawPB()}};
+  pb.onclick=e=>{const b=e.target.closest(".sp");if(b)say(PB[cat][b.dataset.i][1],"vi")};
+  drawPB();
 })();
 </script>
 </body>
