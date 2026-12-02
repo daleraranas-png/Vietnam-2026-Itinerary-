@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ho Chi Minh City Itinerary · 3–6 Dec 2026</title>
+<meta name="description" content="4-day Ho Chi Minh City, Vietnam travel itinerary, 3–6 December 2026.">
+<meta name="theme-color" content="#14262B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛵</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14262B; --muted:#5B6F73; --bg:#EEF3F0; --card:#FFFFFF; --line:#D5E0DB;
+  --brand:#1F7A5A; --lotus:#D9486F; --sign:#F2B705;
+  --food:#E2603A; --cafe:#8A5A3C; --sight:#2F6FB5; --shop:#C23B86; --move:#6B7B80; --rest:#4E8F6E;
+  --head:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#E8F0EC;--muted:#9DB1B1;--bg:#0E1A1D;--card:#162428;--line:#27393D;--brand:#4FC79B;--lotus:#F07A9B}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+
+header.hero{background:#14262B;color:#EEF3F0;padding:34px 0 28px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,var(--sign) 0 24px,#14262B 24px 36px)}
+.hero h1{font:800 clamp(2rem,8vw,3.2rem)/1.05 var(--head);margin:0 0 6px;letter-spacing:-.01em}
+.hero p{margin:0;color:#B8CCC6}
+.hero .sub{font-size:1.05rem;margin-bottom:18px;color:var(--sign);font-weight:500}
+
+.info{display:grid;gap:12px;margin:-1px 0 0;padding:18px 0 4px}
+@media(min-width:620px){.info{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h2{font:600 1rem var(--head);margin:0 0 8px;color:var(--brand)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.row:first-of-type{border-top:0}
+.row b{font-weight:600;white-space:nowrap}
+.row span{color:var(--muted);text-align:right}
+.addr{font-size:.92rem;color:var(--muted);margin:6px 0 0}
+.addr a{color:var(--brand);font-weight:600}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{font:600 .9rem var(--body);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 4px;cursor:pointer;line-height:1.25}
+.tab small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab[aria-selected=true] small{color:#E6F5EE}
+
+.dayhead{margin:22px 0 4px}
+.dayhead h2{font:800 1.7rem/1.1 var(--head);margin:0}
+.dayhead p{margin:4px 0 0;color:var(--muted)}
+.prog{height:6px;background:var(--line);border-radius:6px;margin:12px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
+.progtxt{font-size:.82rem;color:var(--muted)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+
+ol.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.it{display:grid;grid-template-columns:50px 26px 1fr;align-items:start;margin-bottom:10px}
+.time{font:600 .95rem var(--head);padding-top:13px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin:17px 0 0 5px;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--c);position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;overflow:hidden;transition:opacity .2s}
+.card.done{opacity:.5}
+.card.done .ttl{text-decoration:line-through}
+.card .in{display:flex;gap:10px;align-items:flex-start;padding:10px 12px}
+.ico{font-size:1.4rem;line-height:1.2}
+.txt{flex:1;min-width:0}
+.ttl{font-weight:600;line-height:1.3}
+.note{font-size:.86rem;color:var(--muted);margin-top:2px}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.map{font-size:.8rem;font-weight:600;text-decoration:none;color:var(--c);border:1px solid var(--c);padding:3px 10px;border-radius:99px}
+.map:hover{background:var(--c);color:#fff}
+.chk{width:26px;height:26px;accent-color:var(--brand);cursor:pointer;flex:none;margin-top:2px}
+.card figure{margin:0;border-top:1px solid var(--line)}
+.card img{display:block;width:100%;height:170px;object-fit:cover;background:var(--line)}
+.card figcaption{font-size:.72rem;color:var(--muted);padding:4px 12px}
+.move .in{padding:7px 12px}
+.move{background:transparent;border-style:dashed}
+.move .ttl{font-weight:500;font-size:.92rem;color:var(--muted)}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin:22px 0 6px}
+.pager button{flex:1;font:600 .95rem var(--body);padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+
+section.wish{margin:34px 0 0}
+section.wish h2{font:800 1.5rem var(--head);margin:0 0 4px}
+section.wish>p{margin:0 0 12px;color:var(--muted)}
+.wgrid{display:grid;gap:12px}
+@media(min-width:620px){.wgrid{grid-template-columns:1fr 1fr}}
+.wgrid ul{margin:0;padding-left:18px;font-size:.94rem}
+.wgrid h3{font:600 1rem var(--head);margin:0 0 6px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 16px 40px}
+.tips{margin:0;padding-left:18px;font-size:.92rem}
+@media print{nav.tabs,.pager,.chk,.map{display:none}.card img{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.crew{margin:26px 0 0}
+.crew h2{font:800 1.5rem var(--head);margin:0 0 4px}
+.crew>p{margin:0 0 10px;color:var(--muted)}
+.fam{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:480px){.fam{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:640px){.fam{grid-template-columns:repeat(6,1fr)}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 6px 10px;text-align:center;position:relative}
+.stage{height:215px;display:flex;align-items:flex-end;justify-content:center}
+.stage svg{width:calc(var(--s)*100%);max-width:130px;height:auto;overflow:visible;animation:bob 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.wave{transform-origin:63px 66px;animation:wave .9s ease-in-out infinite;animation-delay:var(--d)}
+.bub{position:absolute;top:8px;left:50%;background:var(--sign);color:#14262B;font:700 .72rem var(--head);padding:2px 9px;border-radius:99px;white-space:nowrap;transform:translateX(-50%) scale(0);animation:pop 4s ease-out infinite;animation-delay:var(--d)}
+.bub::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--sign)}
+.pn{font-weight:600;font-size:.82rem;line-height:1.25;margin-top:8px}
+.pr{font-size:.74rem;color:var(--muted)}
+@keyframes wave{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(20deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pop{0%{transform:translateX(-50%) scale(0)}8%,45%{transform:translateX(-50%) scale(1)}55%,100%{transform:translateX(-50%) scale(0)}}
+@media(prefers-reduced-motion:reduce){.wave,.stage svg{animation:none!important}.bub{animation:none!important;transform:translateX(-50%) scale(1)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Ho Chi Minh City</h1>
+    <p class="sub">Vietnam · 3–6 December 2026 · 4 days</p>
+    <p>Tap a day below, follow the timeline top to bottom, and tick things off as you go.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="info">
+    <div class="box">
+      <h2>✈️ Flights</h2>
+      <div class="row"><b>Thu 3 Dec</b><span>MNL → HCM · 07:05 – 08:50</span></div>
+      <div class="row"><b>Sun 6 Dec</b><span>HCM → MNL · 15:30 – 19:20</span></div>
+    </div>
+    <div class="box">
+      <h2>🏠 Airbnb: Terra Royal</h2>
+      <div class="row"><b>Hosts</b><span>Shell, Alice, Tee, Lyn and Aris</span></div>
+      <p class="addr">83 Ly Chinh Thang Street, Xuan Hoa Ward, District 3 ·
+        <a href="https://www.google.com/maps/search/?api=1&query=83+Ly+Chinh+Thang+Street+Xuan+Hoa+Ward+District+3+Ho+Chi+Minh+City" target="_blank" rel="noopener">Open in Maps</a></p>
+    </div>
+  </div>
+</main>
+
+<div class="wrap">
+  <section class="crew" aria-labelledby="crewh">
+    <h2 id="crewh">Who's travelling</h2>
+    <p>Say hello to the crew!</p>
+    <div class="fam" id="fam"></div>
+  </section>
+</div>
+
+<nav class="tabs" aria-label="Itinerary days"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main class="wrap" id="day" aria-live="polite"></main>
+
+<div class="wrap">
+  <section class="wish">
+    <h2>Wish list</h2>
+    <p>Not scheduled yet. Squeeze these in if there is time.</p>
+    <div class="wgrid">
+      <div class="box"><h3>🍜 Restos to try</h3><ul><li>Bo Ne Ba Nui</li><li>Pizza 4PS</li><li>Xoi Ga Number One</li><li>Pho Hoa Pasteur</li><li>Bun Cha</li><li>Quan Ngon – Bun Cha Ha Noi</li><li>Ho Thi Ky Market</li></ul></div>
+      <div class="box"><h3>☕ Cafés</h3><ul><li>Kocha Matcha Spot</li><li>Little Hanoi Egg Coffee</li><li>Cong Ca Phe</li><li>Trung Nguyen Legend</li></ul></div>
+      <div class="box"><h3>🛍️ Pasalubong</h3><ul><li>Tay Binh Market</li><li>Tan Dinh Market</li><li>Coop Market</li><li>Lotte Mart</li><li>Saigon Center</li></ul></div>
+      <div class="box"><h3>📍 Places to see</h3><ul><li>War Remnants Museum</li><li>Independence Palace</li><li>Book Street</li><li>Pink Church</li><li>Notre Dame</li><li>Café Apartment</li></ul><p class="note" style="margin-top:8px">To consider: Maison</p></div>
+    </div>
+  </section>
+
+  <section class="wish">
+    <h2>Handy tips</h2>
+    <div class="box"><ul class="tips">
+      <li>Book rides with Grab. Check the price in the app before you confirm.</li>
+      <li>Carry small bills (VND) for markets and street food.</li>
+      <li>Cross the street slowly and steadily. Motorbikes will go around you.</li>
+      <li>Haggle politely at Ben Thanh, Binh Tay and Nguyen Trai.</li>
+      <li>Airport day: leave the Airbnb by 11:00 for a 15:30 flight.</li>
+    </ul></div>
+  </section>
+</div>
+
+<footer>Have a wonderful trip! 🇻🇳 Stored ticks stay on this device only.</footer>
+
+<script>
+const TYPES={
+  food:{i:"🍜",n:"Food",c:"var(--food)"},cafe:{i:"☕",n:"Café",c:"var(--cafe)"},
+  sight:{i:"📸",n:"Sights",c:"var(--sight)"},shop:{i:"🛍️",n:"Shopping",c:"var(--shop)"},
+  move:{i:"🚗",n:"Travel",c:"var(--move)"},rest:{i:"🏠",n:"Airbnb",c:"var(--rest)"}
+};
+const W="https://commons.wikimedia.org/wiki/Special:FilePath/";
+/* [time, title, type, note, image file on Wikimedia Commons (optional)] */
+const DAYS=[
+{id:"d1",tab:"Day 1",date:"2026-12-03",label:"Thu · 3 Dec",title:"Arrival, Cholon & District 1 by night",items:[
+ ["09:30","Arrive at Tan Son Nhat Airport","move","Welcome to Saigon!"],
+ ["10:00","Grab to Airbnb","move"],
+ ["10:30","Leave luggage at Airbnb","rest","Room check-in is later, at 15:30."],
+ ["11:30","Pho Hoa Pasteur","food","Classic Saigon beef pho."],
+ ["12:30","Pink Church and Cong Ca Phe","sight","Photos at Tan Dinh Church, then coconut coffee.","Tan_Dinh_Church_Ho_Chi_Minh_City.jpg"],
+ ["13:00","Binh Tay Market","shop","Big wholesale market in Cholon (Chinatown).","Binh_Tay_Market.jpg"],
+ ["14:00","Nguyen Trai Street Shopping","shop"],
+ ["15:30","Check-in at Airbnb","rest","Rest and freshen up."],
+ ["17:30","Grab to District 1","move"],
+ ["18:00","Night Bus Tour","sight","Open-top city tour with the lights on."],
+ ["19:00","Quan Ngon – Bun Cha Ha Noi","food","Grilled pork with noodles. Many dishes to share."],
+ ["20:00","Codonut","food","Donut stop."],
+ ["20:30","Bui Vien Walking Street","sight","Busy, loud and bright. Keep bags zipped.","Bui_Vien_Street.jpg"],
+ ["22:00","Back at Airbnb","rest"]]},
+{id:"d2",tab:"Day 2",date:"2026-12-04",label:"Fri · 4 Dec",title:"Ba Den Mountain tour",items:[
+ ["08:00","Be picked up for Ba Den Mountain Tour","move","Be ready in the lobby 10 minutes early."],
+ ["11:00","Arrive at Ba Den Mountain","sight","Tay Ninh's highest peak.","Nui_Ba_Den.jpg"],
+ ["12:00","Lunch at Van Son Peak","food"],
+ ["13:00","Continue Ba Den Tour","sight"],
+ ["15:30","Return to HCM","move","About 3 hours on the road."],
+ ["18:30","Arrive at HCM","move"],
+ ["19:00","Dinner at Ho Thi Ky Night Market","food","Street food and seafood.","Ho_Thi_Ky_Flower_Market.jpg"],
+ ["21:00","Oasis Café","cafe"],
+ ["23:00","Back at Airbnb","rest"]]},
+{id:"d3",tab:"Day 3",date:"2026-12-05",label:"Sat · 5 Dec",title:"History, shopping & café hopping",items:[
+ ["08:00","Breakfast at Bo Ne Ba Nui","food","Vietnamese steak and eggs on a hot plate."],
+ ["09:00","Ho Chi Minh City Book Street","sight","Quiet and pretty. Good for photos.","Ho_Chi_Minh_City_Book_Street.jpg"],
+ ["09:30","War Remnants Museum","sight","Allow about an hour. Some exhibits are heavy.","War_Remnants_Museum.jpg"],
+ ["10:00","Independent Palace","sight","Also called Reunification Palace.","Independence_Palace_Ho_Chi_Minh_City.jpg"],
+ ["11:00","Lunch at Xoi Ga Number One","food","Sticky rice with chicken."],
+ ["12:00","Little HaNoi Egg Coffee","cafe","Try the egg coffee."],
+ ["13:00","Tran Quang Dieu Shopping","shop"],
+ ["15:30","Co.op Mart","shop","Good for pasalubong and snacks."],
+ ["17:00","Back at Airbnb","rest","Rest before the evening."],
+ ["18:00","District 1","sight"],
+ ["19:00","Pizza 4PS","food","Popular. Reserve a table if you can."],
+ ["21:00","Cong Caphe","cafe","Last night coconut coffee."]]},
+{id:"d4",tab:"Day 4",date:"2026-12-06",label:"Sun · 6 Dec",title:"Last bites & flight home",items:[
+ ["07:00","Banh mi cham Hung Tubes","food","Banh mi dipped in sauce."],
+ ["08:00","Tan Dinh Market","shop","Last chance for pasalubong.","Tan_Dinh_Market.jpg"],
+ ["10:00","Pack up","rest","Check the room, chargers and passports."],
+ ["11:00","Grab to Tan Son Nhat Airport","move","Flight HCM → MNL at 15:30."]]}
+];
+
+const $=s=>document.querySelector(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=store.get("hcm-done"), cur=0;
+
+const tabs=$("#tabs");
+DAYS.forEach((d,i)=>{
+  const b=document.createElement("button");
+  b.className="tab";b.role="tab";b.id="t"+i;
+  b.innerHTML=`${d.tab}<small>${d.label.split(" · ")[1]}</small>`;
+  b.onclick=()=>show(i,true);
+  tabs.appendChild(b);
+});
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=t=>t.replace(":","")+"H";
+
+function show(i,scroll){
+  cur=i;const d=DAYS[i];
+  tabs.querySelectorAll(".tab").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  const items=d.items.map((it,j)=>{
+    const [t,title,type,note,img]=it,T=TYPES[type],key=d.id+"-"+j;
+    const mv=type==="move"?" move":"";
+    const q=encodeURIComponent(title.replace(/^(Lunch at|Breakfast at|Dinner at|Grab to|Check-in at|Leave luggage at|Be picked up for|Arrive at|Back at)\s*/i,"")+" Ho Chi Minh City");
+    const map=(type==="move"||type==="rest"&&!/Airbnb$/.test(title)&&false)?"":
+      `<a class="map" style="--c:${T.c}" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Map</a>`;
+    const fig=img?`<figure><img loading="lazy" alt="${esc(title)}" src="${W+img}?width=700" onerror="this.closest('figure').remove()"><figcaption>${esc(title)} · photo via Wikimedia Commons</figcaption></figure>`:"";
+    return `<li class="it" style="--c:${T.c}">
+      <div class="time">${fmt(t)}</div><div class="dot"></div>
+      <div class="card${mv}${done[key]?" done":""}" data-k="${key}">
+        <div class="in"><span class="ico" aria-hidden="true">${T.i}</span>
+          <div class="txt"><div class="ttl">${esc(title)}</div>${note?`<div class="note">${esc(note)}</div>`:""}
+            ${type==="move"?"":`<div class="acts">${map}</div>`}</div>
+          <input class="chk" type="checkbox" aria-label="Mark ${esc(title)} as done" ${done[key]?"checked":""}>
+        </div>${fig}</div></li>`;
+  }).join("");
+  const legend=Object.values(TYPES).map(t=>`<span style="--c:${t.c}">${t.i} ${t.n}</span>`).join("");
+  $("#day").innerHTML=`
+    <div class="dayhead"><h2>${d.tab} · ${d.label}</h2><p>${d.title}</p></div>
+    <div class="prog"><i id="bar"></i></div><div class="progtxt" id="pt"></div>
+    <div class="legend">${legend}</div>
+    <ol class="tl">${items}</ol>
+    <div class="pager">
+      <button ${i===0?"disabled":""} onclick="show(${i-1},true)">← ${i?DAYS[i-1].tab:""}</button>
+      <button ${i===DAYS.length-1?"disabled":""} onclick="show(${i+1},true)">${i<DAYS.length-1?DAYS[i+1].tab:""} →</button>
+    </div>`;
+  $("#day").querySelectorAll(".chk").forEach(c=>c.onchange=e=>{
+    const card=e.target.closest(".card"),k=card.dataset.k;
+    if(e.target.checked){done[k]=1;card.classList.add("done")}else{delete done[k];card.classList.remove("done")}
+    store.set("hcm-done",done);progress();
+  });
+  progress();
+  if(scroll)window.scrollTo({top:$("#day").offsetTop-60});
+}
+function progress(){
+  const d=DAYS[cur],n=d.items.length,c=d.items.filter((_,j)=>done[d.id+"-"+j]).length;
+  $("#bar").style.width=(c/n*100)+"%";
+  $("#pt").textContent=`${c} of ${n} done`;
+}
+
+const today=new Date().toLocaleDateString("en-CA");
+const start=DAYS.findIndex(d=>d.date===today);
+show(start>=0?start:0,false);
+
+const FAM=[
+ {n:"Myk Atienza",say:"Hello!",sc:.98,skin:"#D8A27A",fw:15.5,fh:18.5,hair:"#4b4846",hk:"myk",gl:"dark",top:"tank",tc:"#f4f4f1",bot:"shorts",bc:"#d9cbb0",hem:140,tw:19,ww:16,hw:16,sh:"sandal",shc:"#2b2b2b",sl:0},
+ {n:"Marina Atienza",say:"Hi!",sc:.84,skin:"#DDA880",fw:16.5,fh:17.5,hair:"#1d1716",hk:"braid",gl:"round",top:"off",tc:"#fbf8f3",bot:"paisley",bc:"#15110f",tw:19,ww:17,hw:19,sh:"flower",shc:"#e9a9b8",ear:"#e58fa8",sl:0},
+ {n:"Mikel Rien Atienza",say:"Kumusta!",sc:.98,skin:"#E6BD99",fw:15,fh:19,hair:"#1f1a18",hk:"mikel",gl:"rect",top:"long",tc:"#23407a",bot:"pants",bc:"#2a2f3a",tw:19,ww:16,hw:15.5,sh:"sneaker",shc:"#ececec",strap:1,must:1,soft:1,sl:1},
+ {n:"Karissa Fe Atienza",say:"Hello!",sc:.89,skin:"#EBC5A5",fw:17,fh:17.5,hair:"#17110f",hk:"long",len:80,gl:"round",top:"tee",tc:"#15171c",bot:"stripe",bc:"#c3c8cf",hem:138,tw:21,ww:20,hw:23,sh:"slide",shc:"#6e747c",sl:.4,ring:1},
+ {n:"Mariele Atienza",say:"Hi!",sc:.93,skin:"#E3B08A",fw:15.5,fh:18,hair:"#1b1514",hk:"long",len:92,gl:"round",top:"dress",tc:"#1f3560",bot:"dress",bc:"#1f3560",hem:140,tw:17,ww:14,hw:20,sh:"flower",shc:"#f6f3ee",pat:1,sl:0},
+ {n:"Dale Josiah Aranas",say:"Xin chào!",sc:1,skin:"#D6A07A",fw:17.5,fh:18,hair:"#14100f",hk:"dale",gl:"none",top:"aloha",tc:"#1f3560",bot:"shorts",bc:"#1d2c4d",hem:142,tw:23,ww:19,hw:19,sh:"sandal",shc:"#5a3d2e",pat:1,sl:.45,hold:1}
+];
+function fig(p,k){
+  const C=60,I="p"+k,sk=p.skin,hc=p.hair,fw=p.fw,fh=p.fh,tw=p.tw,ww=p.ww,hw=p.hw;
+  const L=C-tw,R=C+tw,lx=hw*.5,hy=108,t=36-fh-3,l=C-fw-1,r=C+fw+1,aw=tw>20?9:8;
+  const lerp=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+  const defs=`<defs>
+   <pattern id="${I}f" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="3" r="1.7" fill="#e9eff7"/><circle cx="8" cy="8" r="1.4" fill="#e9eff7"/><path d="M7 2q2-2 3 0q-1 2-3 0z" fill="#8fa6cc"/><path d="M1 8q2-2 3 0q-1 2-3 0z" fill="#8fa6cc"/></pattern>
+   <pattern id="${I}p" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#e28a2d"/><path d="M8 2q4 3 0 8q-3-4 0-8z" fill="#2aa59a"/><circle cx="9" cy="10" r="1.4" fill="#d6447a"/><circle cx="2" cy="10" r="1.2" fill="#8fc24a"/></pattern>
+   <pattern id="${I}s" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="2" height="5" fill="#9aa1aa"/></pattern></defs>`;
+  const cap=(v,fr)=>`<path d="M${l} 34 Q${l-1} ${t-v} ${C} ${t-v} Q${r+1} ${t-v} ${r} 34 Q${r-3} ${t+10+fr} ${C} ${t+8+fr} Q${l+3} ${t+10+fr} ${l} 34Z" fill="${hc}"/>`;
+  let back="",front="",hair="";
+  if(p.hk==="long"){const e=p.len;
+    back=`<path d="M${l-1} 34 Q${l-3} ${t-1} ${C} ${t-1} Q${r+3} ${t-1} ${r+1} 34 L${r+5} ${e} Q${C} ${e+6} ${l-5} ${e}Z" fill="${hc}"/>`;
+    front=`<path d="M${l} 38 Q${l-4} 60 ${l-3} ${e-4} L${l+5} ${e-6} Q${l+5} 60 ${l+3} 44Z M${r} 38 Q${r+4} 60 ${r+3} ${e-4} L${r-5} ${e-6} Q${r-5} 60 ${r-3} 44Z" fill="${hc}"/>`;
+    hair=cap(0,3)+`<path d="M${C-3} ${t+1} Q${l+4} 26 ${l+1} 40" stroke="rgba(255,255,255,.16)" stroke-width="1.3" fill="none"/>`;
+  }else if(p.hk==="braid"){
+    back=`<path d="M${l+3} 44 Q${l-3} 62 ${l-1} 80M${r-3} 44 Q${r+3} 62 ${r+1} 80" stroke="${hc}" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="M${l+3} 44 Q${l-3} 62 ${l-1} 80M${r-3} 44 Q${r+3} 62 ${r+1} 80" stroke="#5b4a45" stroke-width="5.5" stroke-dasharray="1.6 2.4" fill="none"/>`;
+    hair=cap(0,-4)+`<g stroke="#5b4a45" stroke-width="1" fill="none"><path d="M${C-9} 25 Q${C-8} 17 ${C-3} 13"/><path d="M${C-3} 24 Q${C-2} 17 ${C} 12.5"/><path d="M${C+3} 24 Q${C+2} 17 ${C} 12.5"/><path d="M${C+9} 25 Q${C+8} 17 ${C+3} 13"/></g>`;
+  }else if(p.hk==="myk"){hair=cap(0,-1)+`<ellipse cx="${l+4}" cy="33" rx="3" ry="4" fill="#a19e9b"/><ellipse cx="${r-4}" cy="33" rx="3" ry="4" fill="#a19e9b"/><path d="M${C-8} ${t+3} Q${C} ${t-1} ${C+9} ${t+4}" stroke="rgba(255,255,255,.2)" stroke-width="1.4" fill="none"/>`;
+  }else if(p.hk==="dale"){hair=cap(5,0)+`<path d="M${l+2} 30 L${l+1} 38 M${r-2} 30 L${r-1} 38" stroke="${sk}" stroke-width="2.5" opacity=".5"/>`;
+  }else{hair=cap(3,1)+`<path d="M${l+3} 28 Q${C-2} ${t-2} ${r-2} 26" stroke="rgba(255,255,255,.18)" stroke-width="1.5" fill="none"/>`;}
+  const ears=`<ellipse cx="${C-fw}" cy="38" rx="3" ry="4.2" fill="${sk}"/><ellipse cx="${C+fw}" cy="38" rx="3" ry="4.2" fill="${sk}"/>`;
+  const earr=p.ear?[-1,1].map(s=>`<path d="M${C+s*fw} 42v5" stroke="${p.ear}" stroke-width="1"/><circle cx="${C+s*fw}" cy="49" r="2.4" fill="${p.ear}"/>`).join(""):"";
+  const brow=[-1,1].map(s=>`<path d="M${C+s*11} 29.5 Q${C+s*7} 27 ${C+s*3} 29" stroke="${hc}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`).join("");
+  const eyes=[-1,1].map(s=>`<ellipse cx="${C+s*7}" cy="35.5" rx="1.8" ry="2.3" fill="#1b1210"/><circle cx="${C+s*7+.6}" cy="34.7" r=".6" fill="#fff"/><circle cx="${C+s*10.5}" cy="45" r="3" fill="#f28b82" opacity=".28"/>`).join("");
+  const nose=`<path d="M${C-1.5} 38 Q${C-3} 42.5 ${C} 43 Q${C+3} 42.5 ${C+1.5} 38" stroke="rgba(90,50,30,.45)" stroke-width="1.2" fill="none"/>`;
+  const mouth=p.soft?`<path d="M${C-6} 46.5 Q${C} 51 ${C+6} 46.5" stroke="#8b3a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`:`<path d="M${C-7.5} 45 Q${C} 55 ${C+7.5} 45Z" fill="#fff" stroke="#8b3a3a" stroke-width="1.4" stroke-linejoin="round"/>`;
+  const must=p.must?`<path d="M${C-6} 44.5 Q${C-3} 41.5 ${C} 43 Q${C+3} 41.5 ${C+6} 44.5 Q${C+3} 43.8 ${C} 44.8 Q${C-3} 43.8 ${C-6} 44.5Z" fill="${hc}" opacity=".85"/>`:"";
+  const gl=p.gl==="dark"?`<g fill="#161616" stroke="#0a0a0a"><rect x="${C-13}" y="30.5" width="11.5" height="8.5" rx="3"/><rect x="${C+1.5}" y="30.5" width="11.5" height="8.5" rx="3"/><path d="M${C-1.5} 33h3M${C-13} 33L${C-fw} 33M${C+13} 33L${C+fw} 33" stroke-width="1.5"/><path d="M${C-11} 32.5h3" stroke="#777" stroke-width=".9"/></g>`
+   :p.gl==="rect"?`<g fill="rgba(170,190,200,.22)" stroke="#8c9399" stroke-width="1.1"><rect x="${C-13.5}" y="31" width="12" height="9" rx="2.5"/><rect x="${C+1.5}" y="31" width="12" height="9" rx="2.5"/><path d="M${C-1.5} 34h3M${C-13.5} 34L${C-fw} 33.5M${C+13.5} 34L${C+fw} 33.5" fill="none"/></g>`
+   :p.gl==="round"?`<g fill="rgba(140,160,170,.3)" stroke="#7a6a52" stroke-width="1.3"><circle cx="${C-7}" cy="35.5" r="6.4"/><circle cx="${C+7}" cy="35.5" r="6.4"/><path d="M${C-.6} 34.5Q${C} 33.5 ${C+.6} 34.5M${C-13.4} 34L${C-fw} 33.5M${C+13.4} 34L${C+fw} 33.5" fill="none"/></g>`:"";
+  const legs=[-1,1].map(s=>`<rect x="${C+s*lx-5}" y="106" width="10" height="70" rx="4" fill="${sk}"/>`).join("");
+  const bp=(h,f)=>`<path d="M${C-hw} ${hy-4} L${C+hw} ${hy-4} L${C+hw+1} ${h} L${C+2} ${h} L${C} ${h-9} L${C-2} ${h} L${C-hw-1} ${h}Z" fill="${f}"/>`;
+  let bot="";
+  if(p.bot==="shorts")bot=bp(p.hem,p.bc);
+  else if(p.bot==="pants")bot=bp(176,p.bc);
+  else if(p.bot==="stripe")bot=bp(p.hem,p.bc)+bp(p.hem,`url(#${I}s)`);
+  else if(p.bot==="paisley"){const d=`M${C-hw} ${hy-4} L${C+hw} ${hy-4} L${C+hw+5} 176 L${C+2} 176 L${C} 132 L${C-2} 176 L${C-hw-5} 176Z`;bot=`<path d="${d}" fill="${p.bc}"/><path d="${d}" fill="url(#${I}p)"/>`;}
+  else if(p.bot==="dress"){const d=`M${C-ww} 96 L${C+ww} 96 L${C+hw+4} ${p.hem} Q${C} ${p.hem+7} ${C-hw-4} ${p.hem}Z`;bot=`<path d="${d}" fill="${p.bc}"/><path d="${d}" fill="url(#${I}f)"/>`;}
+  const fx=[C-lx,C+lx],sole="#cdb98f";
+  const shoes=fx.map(x=>p.sh==="sneaker"?`<ellipse cx="${x}" cy="181" rx="8.5" ry="4.6" fill="${p.shc}" stroke="#555" stroke-width="1"/><path d="M${x-8} 183h16" stroke="#333" stroke-width="1.6"/>`
+    :`<ellipse cx="${x}" cy="180" rx="6.5" ry="3.8" fill="${sk}"/><ellipse cx="${x}" cy="183.5" rx="8" ry="2.4" fill="${p.sh==="flower"?sole:p.shc}"/>`+(p.sh==="flower"?`<circle cx="${x}" cy="178.5" r="3.8" fill="${p.shc}" stroke="#d6b9c0" stroke-width=".6"/><circle cx="${x}" cy="178.5" r="1.2" fill="#f2c94c"/>`:`<path d="M${x-5} 179.5Q${x} 176 ${x+5} 179.5" stroke="${p.shc}" stroke-width="2" fill="none"/>`)).join("");
+  const torso=f=>`<path d="M${L} 66 Q${L} 60 ${L+9} 60 L${R-9} 60 Q${R} 60 ${R} 66 L${C+ww} ${hy+2} Q${C} ${hy+7} ${C-ww} ${hy+2}Z" fill="${f}"/>`;
+  let top="";
+  if(p.top==="tank")top=torso(sk)+`<path d="M${L+10} 58 L${L+14} 58 Q${C} 72 ${R-14} 58 L${R-10} 58 L${R-9} 74 Q${R-6} 90 ${C+ww} ${hy+2} Q${C} ${hy+6} ${C-ww} ${hy+2} Q${L+6} 90 ${L+9} 74Z" fill="${p.tc}" stroke="#d9d9d4" stroke-width=".7"/><rect x="${C-8}" y="80" width="16" height="19" rx="1.5" fill="#2c3e57" stroke="#9a6a45" stroke-width="1.6"/><path d="M${C-5} 86h10M${C-5} 90h10M${C-3} 94h6" stroke="#e7b86a" stroke-width="1.2"/>`;
+  else if(p.top==="off"){top=torso(sk)+`<path d="M${L-1} 72 L${R+1} 72 L${C+ww+1} ${hy+2} Q${C} ${hy+6} ${C-ww-1} ${hy+2}Z" fill="${p.tc}"/>`;for(let i=0;i<6;i++)top+=`<circle cx="${L-1+i*(2*tw+2)/5}" cy="71.5" r="4.4" fill="${p.tc}" stroke="#e3d8c8" stroke-width=".8"/>`;}
+  else if(p.top==="dress")top=torso(sk)+`<path d="M${C-ww-3} 72 Q${C} 65 ${C+ww+3} 72 L${C+ww} 109 L${C-ww} 109Z" fill="${p.tc}"/><path d="M${C-ww-3} 72 Q${C} 65 ${C+ww+3} 72 L${C+ww} 109 L${C-ww} 109Z" fill="url(#${I}f)"/><path d="M${C-9} 60L${C-10} 71M${C+9} 60L${C+10} 71" stroke="${p.tc}" stroke-width="3"/>`;
+  else if(p.top==="aloha")top=torso(p.tc)+torso(`url(#${I}f)`)+`<path d="M${C-8} 58 L${C} 77 L${C+8} 58Z" fill="${sk}"/><path d="M${C-9} 58 L${C-1} 78 L${C-13} 70Z M${C+9} 58 L${C+1} 78 L${C+13} 70Z" fill="#162a50"/>`;
+  else top=torso(p.tc)+`<path d="M${C-8} 60 Q${C} 68 ${C+8} 60" stroke="#0d1220" stroke-width="1.6" fill="none"/>`+(p.strap?`<path d="M${L+4} 62 L${C+ww-2} ${hy-2}" stroke="#14171f" stroke-width="3"/>`:"");
+  const S=[L+3,68],E=[L-6,104],S2=[R-3,68],E2=[R+13,37];
+  const arm=(a,b)=>`<path d="M${a} L${b}" stroke="${sk}" stroke-width="${aw}" stroke-linecap="round"/>`+(p.sl?`<path d="M${a} L${lerp(a,b,p.sl)}" stroke="${p.tc}" stroke-width="${aw+2.5}" stroke-linecap="round"/>`+(p.pat&&p.top==="aloha"?`<path d="M${a} L${lerp(a,b,p.sl)}" stroke="url(#${I}f)" stroke-width="${aw+2.5}" stroke-linecap="round"/>`:""):"");
+  const hold=p.hold?`<g transform="translate(${E[0]} ${E[1]})"><ellipse cx="-3" cy="6" rx="3.3" ry="2.2" fill="#1a1a1a"/><ellipse cx="3.5" cy="6" rx="3.3" ry="2.2" fill="#1a1a1a"/><path d="M0 5.5h1" stroke="#1a1a1a"/></g>`:"";
+  const ring=p.ring?`<circle cx="${E[0]}" cy="${E[1]+1}" r="1.7" fill="none" stroke="#e6b422" stroke-width="1"/>`:"";
+  const statA=arm(S,E)+`<circle cx="${E[0]}" cy="${E[1]}" r="4.8" fill="${sk}"/>`+ring+hold;
+  const fg=(a,len)=>{const q=a*Math.PI/180;return `<path d="M${E2[0]+Math.sin(q)*3} ${E2[1]-Math.cos(q)*3}L${E2[0]+Math.sin(q)*len} ${E2[1]-Math.cos(q)*len}" stroke="${sk}" stroke-width="3.3" stroke-linecap="round"/>`};
+  const wave=`<g class="wave" style="transform-origin:${S2[0]}px ${S2[1]}px">${arm(S2,E2)}${[-1,0,1,2].map(i=>fg(27+(i-.5)*19,9.5)).join("")}${fg(-45,6)}<circle cx="${E2[0]}" cy="${E2[1]}" r="5" fill="${sk}"/></g>`;
+  return `<svg viewBox="0 0 120 190" style="--s:${p.sc}" role="img" aria-label="Cartoon of ${p.n} waving">${defs}${back}${legs}${shoes}${bot}<rect x="${C-5.5}" y="50" width="11" height="14" rx="4" fill="${sk}"/>${top}${statA}<ellipse cx="${C}" cy="56" rx="7" ry="2.6" fill="rgba(0,0,0,.14)"/>${front}${ears}${earr}<ellipse cx="${C}" cy="36" rx="${fw}" ry="${fh}" fill="${sk}"/>${brow}${eyes}${nose}${mouth}${must}${hair}${gl}${wave}</svg>`;
+}
+$("#fam").innerHTML=FAM.map((p,i)=>`<div class="pc" style="--d:${(i*.25).toFixed(2)}s">
+  <span class="bub">${p.say}</span><div class="stage">${fig(p,i)}</div>
+  <div class="pn">${p.n}</div></div>`).join("");
+</script>
+</body>
+</html>
