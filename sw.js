@@ -1,6 +1,6 @@
 // Offline support for the Ho Chi Minh itinerary.
 // Change the version number below whenever you want phones to refresh their saved copy.
-const CACHE = "hcm-itinerary-v1";
+const CACHE = "hcm-itinerary-v2";
 const CORE = ["./", "./index.html"];
 const API = ["translate.googleapis.com", "api.mymemory.translated.net", "lingva.ml"];
 
